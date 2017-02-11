@@ -22,5 +22,7 @@ The result will be a JSON document with a field `success`.  If `success` is `tru
 
 ![](http://i.imgur.com/8pLJ5I3.png)
 
+https://www.jsonwebtoken.io/
+expire header - npm lib for parsing
 
 # Authorization
