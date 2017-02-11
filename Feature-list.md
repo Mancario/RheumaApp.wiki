@@ -39,5 +39,6 @@ The goal of the project is to develop a cross-platform application for rheumatis
 * Reminder: A reminder should be shown if the user has not entered their diary today yet.  Extra: make the time of the reminder configurable (some users enter in the morning, others enter in the evening).
 * Users should be able to enter results of certain blood tests (list is provided) that have been taken by their primary physician, local hospital or rheumatologist.
 * User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.
+* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints).
 * User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
 * Users should be able to assess their joint score (CDAI/SDAI/DAS).  This is rather complicated, we'll need to elaborate if you plan to implement this feature (I assume you won't have time).
