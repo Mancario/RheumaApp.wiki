@@ -20,7 +20,7 @@ All REST calls except login must be authenticated with [JWT](https://jwt.io/).
 
 The result will be a JSON document with a field `success`.  If `success` is `true`, then the `token` field will be set to the auth token.  If `success` is `false`, the login was not successful and no token will be returned.
 
-![](http://imgur.com/8pLJ5I3)
+![](http://i.imgur.com/8pLJ5I3.png)
 
 
 # Authorization
