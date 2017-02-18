@@ -25,4 +25,8 @@ The result will be a JSON document with a field `success`.  If `success` is `tru
 https://www.jsonwebtoken.io/
 expire header - npm lib for parsing
 
+=> fuer dev env auf 1 woche, weil man dann mit postman nicht wahnsinnig wird, aber im live-betrieb eher nur 5 min, d.h. sie sollten eigentlich vor jeder sync-action lieber das token refreshen.
+
+/login/refresh endpoint machen, wo man token neu bekommt, wenn man noch eingelogt ist, und 401 wenn abgelaufen
+
 # Authorization
