@@ -10,9 +10,11 @@ The goal of the project is to develop a cross-platform application for rheumatis
 
 # Recommended technology stack
 
-* We recommend to use Github combined with [Zenhub](https://www.zenhub.com/) for the project management (git repository, feature and issue tracking, project planning, [Kanban](https://en.wikipedia.org/wiki/Kanban_(development)) board)
+We recommand the following technology/tools, but you are free to use what you want, of course:
+
+* Github combined with [Zenhub](https://www.zenhub.com/) for the project management (git repository, feature and issue tracking, project planning, [Kanban](https://en.wikipedia.org/wiki/Kanban_(development)) board)
 * Ionic Framework 2 Community is a great and open-source HTML5 mobile app development framework based on Apache Cordova and Angular 2.
-* We strongly recommend Typescript, a type-safe superset of Javascript developed by Microsoft that takes a lot of pain from Javascript development and helps with Angular 2 development.  Otherwise, plain Javascript (ES6 or above) works, too.
+* Typescript, a type-safe superset of Javascript developed by Microsoft that takes a lot of pain from Javascript development and helps with Angular 2 development.  Otherwise, plain Javascript (ES6 or above) works, too.
 * Visual Studio Code or Github's [Atom](https://atom.io/) editors are great code editors.
 
 # Feature List
@@ -24,6 +26,7 @@ The goal of the project is to develop a cross-platform application for rheumatis
 
 ## Must have features
 
+* Layout should have "native" look and feel on Android and iOS and follow Google and Apple's style guidelines for [Android](https://developer.android.com/design/index.html) [iOS](https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/), respectively.
 * Pain diary: on a day-to-day basis, users should be able to enter their pain (on a scale from 0-10), disease activity (0-10), fatigue (0-10), the prednisolone dose taken (in milligrams), additional drugs taken (if any), tender joints and general comments/remarks.
 * Health Assessment Questionnaire (HAQ): every once in a while (usually every 1-3 months) users should be able to fill a questionnaire that measures their functional capacity.  The HAQ yields a score between 0-4.
 * The users should be able to enter all of these data from any given previous days.
@@ -39,6 +42,6 @@ The goal of the project is to develop a cross-platform application for rheumatis
 * Reminder: A reminder should be shown if the user has not entered their diary today yet.  Extra: make the time of the reminder configurable (some users enter in the morning, others enter in the evening).
 * Users should be able to enter results of certain blood tests (list is provided) that have been taken by their primary physician, local hospital or rheumatologist.
 * User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.
-* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints).
+* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).
 * User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
 * Users should be able to assess their joint score (CDAI/SDAI/DAS).  This is rather complicated, we'll need to elaborate if you plan to implement this feature (I assume you won't have time).
