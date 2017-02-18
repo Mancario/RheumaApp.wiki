@@ -44,4 +44,4 @@ We recommand the following technology/tools, but you are free to use what you wa
 * User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.
 * Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).
 * User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
-* Users should be able to assess their joint score (CDAI/SDAI/DAS).  This is rather complicated, we'll need to elaborate if you plan to implement this feature (I assume you won't have time).
+* Users should be able to assess their joint score (CDAI/SDAI/DAS).  This is a bit more complicated, we'll need to elaborate if you plan to implement this feature (I assume you won't have time).
