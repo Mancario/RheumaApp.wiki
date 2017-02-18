@@ -26,7 +26,7 @@ We recommand the following technology/tools, but you are free to use what you wa
 
 ## Must have features
 
-* Layout should have "native" look and feel on Android and iOS and follow Google and Apple's style guidelines for [Android](https://developer.android.com/design/index.html) [iOS](https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/), respectively.
+* Layout should have "native" look and feel on Android and iOS and follow Google and Apple's style guidelines for [Android](https://developer.android.com/design/index.html) and [iOS](https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/), respectively.
 * Pain diary: on a day-to-day basis, users should be able to enter their pain (on a scale from 0-10), disease activity (0-10), fatigue (0-10), the prednisolone dose taken (in milligrams), additional drugs taken (if any), tender joints and general comments/remarks.
 * Health Assessment Questionnaire (HAQ): every once in a while (usually every 1-3 months) users should be able to fill a questionnaire that measures their functional capacity.  The HAQ yields a score between 0-4.
 * The users should be able to enter all of these data from any given previous days.
