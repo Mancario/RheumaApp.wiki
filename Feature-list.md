@@ -36,12 +36,12 @@ We recommand the following technology/tools, but you are free to use what you wa
 * Two-way-sync: When online connectivity resumes, the app should sync the latest data with the server and fetch any new data entered through different channels (e.g., the web browser based frontend) from the server.
 * A warning should be issued to the user if the last sync is older than X days.
 
-## Optional features
+## Nice to have features
 
 * The chart should be made such the user see larger timespans than three months and/or can go back to arbitrary points in time.
 * Reminder: A reminder should be shown if the user has not entered their diary today yet.  Extra: make the time of the reminder configurable (some users enter in the morning, others enter in the evening).
 * Users should be able to enter results of certain blood tests (list is provided) that have been taken by their primary physician, local hospital or rheumatologist.
-* User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.
-* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).
-* User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
+* User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.  No REST endpoint for this use case exists yet, so you'd have to specify the needs and tell us to add them to the API.
+* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).  REST endpoints must be updated accordingly.
 * Users should be able to assess their joint score (CDAI/SDAI/DAS).  This is a bit more complicated, we'll need to elaborate if you plan to implement this feature (I assume you won't have time).
+* User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
