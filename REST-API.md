@@ -22,11 +22,44 @@ The result will be a JSON document with a field `success`.  If `success` is `tru
 
 ![](http://i.imgur.com/8pLJ5I3.png)
 
-https://www.jsonwebtoken.io/
-expire header - npm lib for parsing
+The obtained token can then be used to authenticate against the server (see below under "Authentication").  
 
-=> fuer dev env auf 1 woche, weil man dann mit postman nicht wahnsinnig wird, aber im live-betrieb eher nur 5 min, d.h. sie sollten eigentlich vor jeder sync-action lieber das token refreshen.
+It is important to know that the token has a **limited lifetime**.  In the development environment, we set the lifetime to one week in order to ease manual testing with Postman.  However, in **production** the lifetime of a token will be only in the order of a few minutes.  You should therefore regularly refresh the token (see below).
 
-/login/refresh endpoint machen, wo man token neu bekommt, wenn man noch eingelogt ist, und 401 wenn abgelaufen
+## Parsing the token
 
-# Authorization
+The token itself is an encoded and signed JSON object that contains login information.  You can decode the token programatically with a library such as [jwt-decode](https://github.com/auth0/jwt-decode) or use a site like [this](https://www.jsonwebtoken.io/).
+
+For example, if we decode the token `eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMDAwMDAwIn0.eoTC9N753V9uzQ7xZOzRZx8CayreeGnioLTR_BBkaQUavEe7dtilvoyV2T1lOdbAaws3s4aJObGwxfv1yTGJQT8uR9aPSUiDp0Ue7vjO5NNAJ759EUBExmh1Gf_Hz_K-0ATOO8GxlurGEmW8wQKSyD88iitOPXMMaiNpBQLN_JiEznzZq7uAXoMGMcimN5mhz4CcjKpJw_Q1v7xXuZzn3QA2uuWoN58Qy9oev4bOoqLPVHswse9I0sbgQ1-X6b4iHKcSFPFax0ntb72nmo39__hoU8p2g44zsYXrEYZo_MquqKNoceyrlAw__Q8k_s4SkBmdmF7L5SHbgEepDy-gng`, we get the following result:
+```
+{
+ "sub": "1000000",
+ "jti": "415bd18b-a59f-472c-887c-254e1ba6186d",
+ "iat": 1487505107,
+ "exp": 1487508707
+}
+```
+ 
+Here `iat` means "issued at" and `exp` means `expires`.  Both values are in the standard Unix "seconds since epoch" format, i.e., the token above was [issued at](http://www.onlineconversion.com/unix_time.htm) Sun, 19 Feb 2017 11:51:47 GMT and expires one hour later.
+
+## Authentication
+
+Basically all other requests must then be authenticated.  To authenticate, add the `Authorization` header to the HTTP request as follows:
+
+```
+Authorization: Bearer <token>
+```
+
+where `<token>` is simply the token obtained before.  With Postman, this looks like this;
+
+![](http://i.imgur.com/wtK9SVU.png)
+
+## Testing and refreshing the token
+
+By sending an authenticated POST request to `/login/token`, you may test validity of the token.  If the token is invalid (for example it has expired), the server returns a 401 ("Forbidden") status code (see bottom right):
+
+![](http://i.imgur.com/EYnxwZf.png)
+
+If the token is still valid, the request is successful **and returns a new token** with a new expiry time:
+
+![](http://i.imgur.com/Y1R06zM.png)
