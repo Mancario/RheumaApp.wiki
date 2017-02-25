@@ -103,3 +103,62 @@ The server responds with a JSON document that contains the result list *and* pag
 }
 ```
 ![](http://i.imgur.com/f5UKi4V.png)
+
+# Chart
+- `GET /chart/csv`: Returns a CSV file of the health records over time suitable for drawing charts.  First line includes the column headers.  More columns can be added when needed.
+
+# Diary
+- `/diary` (LIST, GET single, PUT, DELETE as above)
+```
+export interface DiaryEntry {
+    date: string;             // YYYY-MM-DD -- Id of the entry
+    pain: number;             // 0-10, integers
+    diseaseActivity: number;  // 0-10
+    fatigue: number;          // 0-10
+    prednisoloneDose: number; // decimal such as 10.0 or 7.5
+    additionalDrugs: string;  // text (entered by the user)
+    tenderJoints: string;     // text
+    comments: string;         // text
+}
+```
+
+# Drug tolerance:
+- `/drugtolerance` (LIST, GET single, PUT, DELETE as above)
+```
+export interface DrugToleranceEntry {
+    date: string;            // date - id of the entry
+    atcCode: string;         // ID of the medication (elaboration needed)
+    tolerance: number;       // 0-10
+    comments: string;        // text
+}
+```
+
+# HAQ
+- `GET /haq/sheet`: 
+
+```
+export interface HAQSheet {
+    pages: HAQPage[];
+}
+
+export interface HAQPage {
+    categories: HAQCategory[];
+}
+
+export interface HAQCategory {
+    categoryId: string;
+    difficulties: HAQQuestion[];
+    help: HAQQuestion[];
+    tools: HAQQuestion[];
+}
+
+export interface HAQQuestion {
+    questionId: string;
+}
+```
+
+- `/haq` (LIST, GET single, PUT, DELETE as above)
+
+# Laboratory
+
+# Joint sheet
