@@ -105,10 +105,10 @@ The server responds with a JSON document that contains the result list *and* pag
 ![](http://i.imgur.com/f5UKi4V.png)
 
 # Chart
-- `GET /chart/csv`: Returns a CSV file of the health records over time suitable for drawing charts.  First line includes the column headers.  More columns can be added when needed.
+- `GET /chart/csv` (authenticated): Returns a CSV file of the health records over time suitable for drawing charts.  First line includes the column headers.  More columns can be added when needed.
 
 # Diary
-- `/diary` (LIST, GET single, PUT, DELETE as above)
+- `/diary` (LIST, GET single, PUT, DELETE as above, authenticated)
 ```
 export interface DiaryEntry {
     date: string;             // YYYY-MM-DD -- Id of the entry
@@ -122,19 +122,19 @@ export interface DiaryEntry {
 }
 ```
 
-# Drug tolerance:
-- `/drugtolerance` (LIST, GET single, PUT, DELETE as above)
+# Drug tolerance
+- `/drugtolerance` (LIST, GET single, PUT, DELETE as above, authenticated)
 ```
 export interface DrugToleranceEntry {
     date: string;            // date - id of the entry
-    atcCode: string;         // ID of the medication (elaboration needed)
+    atcCode: string;         // ID of the drug in question (use a placeholder for now)
     tolerance: number;       // 0-10
     comments: string;        // text
 }
 ```
 
 # HAQ
-- `GET /haq/sheet`: 
+- `GET /haq/sheet`: Returns the questionnaire (HAQ).  It consists of two pages, having a couple of categories each and in each category there are a couple of questions on "difficulties" (to be scored from 0-3) and on "help" and "tools" needed (to be checked when needed, i.e., 0 or 1).  The user has to answer at least one "difficulties" question from six or more categories in total.
 
 ```
 export interface HAQSheet {
@@ -158,7 +158,64 @@ export interface HAQQuestion {
 ```
 
 - `/haq` (LIST, GET single, PUT, DELETE as above)
+```
+export interface HAQEntry {
+    date: string;              // id
+    answers: HAQEntryAnswer[]; // the answers given by the user
+    score?: number;
+}
+
+export interface HAQEntryAnswer {
+    questionId: string;
+    answer?: number;
+}
+```
 
 # Laboratory
 
+- `GET /labor/sheet`: Returns the blood tests of interest.  Blood tests are grouped into categories.  Each blood test has a couple of units, because the unit of the actual blood test result varies between different laboratories.  The user can enter results for any positive (> 0) number results for blood tests from this list per date.
+
+```
+export interface LaborSheet {
+    categories: LaborCategory[];
+}
+export interface LaborCategory {
+    categoryId: string;
+    tests: LaborTest[];
+}
+export interface LaborTest {
+    testId: string;
+    units: string[];
+}
+```
+- `/labor/presets`: Returns default values for the unit and the reference range for the logged in user.
+```
+export interface LaborPreset {
+    testId: string;                         // as in LaborTest
+    defaultUnit: string;                    // on of the units in LaborTest
+    ranges: LaborReferenceRangePreset[];
+}
+export interface LaborReferenceRange {
+    upper: number;                         // decimal number, decimal scale at most 1 (xx.x)
+    lower: number;                         // decimal number, decimal scale at most 1
+}
+export interface LaborReferenceRangePreset extends LaborReferenceRange {
+    unit: string;                          // as in LaborTest
+}
+```
+- `/labor` (LIST, GET single, PUT, DELETE as above, authenticated): The actual blood test results.
+```
+export interface LaborEntry {
+    date: string;                         // id
+    results: LaborEntryResult[];
+}
+export interface LaborEntryResult {
+    testId: string;
+    unit: string;
+    result?: number;
+    referenceRange?: LaborReferenceRange;
+}
+```
+
 # Joint sheet
+- Does not exist yet.
