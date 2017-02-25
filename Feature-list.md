@@ -12,7 +12,7 @@ The goal of the project is to develop a cross-platform application for rheumatis
 
 We recommand the following technology/tools, but you are free to use what you want, of course:
 
-* Github combined with [Zenhub](https://www.zenhub.com/) for the project management (git repository, feature and issue tracking, project planning, [Kanban](https://en.wikipedia.org/wiki/Kanban_(development)) board)
+* Github for the project management (git repository, feature and issue tracking, project planning, [Kanban](https://en.wikipedia.org/wiki/Kanban_(development)) board)
 * Ionic Framework 2 Community is a great and open-source HTML5 mobile app development framework based on Apache Cordova and Angular 2.
 * Typescript, a type-safe superset of Javascript developed by Microsoft that takes a lot of pain from Javascript development and helps with Angular 2 development.  Otherwise, plain Javascript (ES6 or above) works, too.
 * Visual Studio Code or Github's [Atom](https://atom.io/) editors are great code editors.
