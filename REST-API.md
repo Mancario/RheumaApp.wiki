@@ -93,10 +93,13 @@ Lists of health records returned by the server are typically paged lists that do
 
 For example, to query the 25th-34th (including) diary entries, you may GET the URI `/diary?count=10&offset=25`.
 
-The server responds with a JSON document that contains the result list *and* the total number of entries on the server:
+The server responds with a JSON document that contains the result list *and* paging information as well as the total number of entries on the server:
 ```
 {
-    totalCount: 27,
-    results: [ { <result one> }, { <result two> }, ... ],
+    "offset": 25,
+    "count": 10,
+    "totalCount": 27,
+    "results": [ { <result one> }, { <result two> } ]
 }
 ```
+![](http://i.imgur.com/f5UKi4V.png)
