@@ -39,11 +39,15 @@ We recommand the following technology/tools, but you are free to use what you wa
 
 ## Tender / swollen joints
 
+For rheumatism patients, up to 44 joints are of interest to the rheumatologist:
 
+- 15 joints per hand (1 IP, 4 DIP, 4 PIP, 5 MCP, wrist)
+- 13 joints per food (1 IP, 4 DIP, 4 PIP, 5 MTP)
+- 8 joints on the body (elbow, shoulder, knee, ankle)
 
 Here's an example from the desktop application (note: the distal phalangeal joints are missing in this graphic but should be included).
 
-![](http://imgur.com/bfe3c4b3-5288-4c57-acb4-f84a29008b0e)
+![](http://i.imgur.com/CnARJlB.png)
 ![](http://i.imgur.com/pQbue9E.png)
 
 
