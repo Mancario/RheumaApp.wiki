@@ -34,6 +34,7 @@ We recommand the following technology/tools, but you are free to use what you wa
 * Reminder: A reminder/notification should be shown if the user has not entered their diary today yet.  Extra: make the time of the reminder configurable (some users enter in the morning, others enter in the evening).
 * User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.  No REST endpoint for this use case exists yet, so you'd have to specify the needs and tell us to add them to the API.
 * Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).
+* Remote logging: Errors in the application should be logged to a remote logging service for debugging purposes.
 * User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
 
 ## Tender / swollen joints
