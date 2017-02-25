@@ -20,21 +20,20 @@ We recommand the following technology/tools, but you are free to use what you wa
 # Feature Wishlist
 
 * I18N support: development in English, but make all strings translatable to other languages such as German or Norsk)
-* Tests and documentation: the app/components should be suitable tested and documented.  If a behaviour-driven development framework such as [Jasmine](https://jasmine.github.io/) is used for the tests, no extra technical documentation is needed.
+* Tests and documentation: the app/components should be suitable tested and documented.  If a behaviour-driven development framework such as [Jasmine](https://jasmine.github.io/) is used for the tests, no extra technical documentation is needed.  It's much better to have fewer features in the final version that are properly tested then to have tons of features but none are tested 😺 
 * Layout should have "native" look and feel on Android and iOS and follow Google and Apple's style guidelines for [Android](https://developer.android.com/design/index.html) and [iOS](https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/), respectively.
 * Pain diary: on a day-to-day basis, users should be able to enter their pain (on a scale from 0-10), disease activity (0-10), fatigue (0-10), the prednisolone dose taken (in milligrams), additional drugs taken (if any), tender joints and general comments/remarks.
-* The users should be able to enter pain diary for any given previous days.
-* Health Assessment Questionnaire (HAQ): every once in a while (usually every 1-3 months) users should be able to fill a questionnaire that measures their functional capacity.  (The HAQ yields a score between 0-4.)
-* Swollen and tender joints: Users should be able to assess which joints are swollen and which are tender joints.
-* Users should be able to enter results of certain blood tests (list is provided) that have been taken by their primary physician, local hospital or rheumatologist.   For each blood test, three values are entered: the result value and a reference range (upper and lower limits);  the unit of the blood test result depends on the laboratory used (we have a list of possible units for each blood test).  The results of (certain) blood tests over time should be shown in the chart.
-* The "home screen"/dashboard of the app should show a nice visualisation ("chart") of the history of the assessed numerical data such as pain, disease activity, fatigue, HAQ, DAS, ... defaulting to the last three months.  The user can select larger timespans than three months and/or can go back to arbitrary points in time.
+* The users should be able to enter pain diary for any given previous days (some users are entering the diary at the end of the week for all previous days)
+* Health Assessment Questionnaire (HAQ): every once in a while (usually every 1-3 months) users should be able to fill a questionnaire that measures their functional capacity.  The HAQ yields a score between 0-4.
+* Swollen and tender joints: Users should be able to assess which joints are swollen and which are tender joints.  See below for a rough idea/list.
+* Users should be able to enter results of certain blood tests that have been taken by their primary physician, local hospital or rheumatologist.  The results of the blood tests over time should be shown in a chart.
+* The "home screen"/dashboard of the app should show a nice visualisation ("chart") of the history of the assessed numerical data such as pain, disease activity, fatigue, HAQ, certain blood tests, ... defaulting to the last three months.  The user can select larger timespans than three months and/or can go back to arbitrary points in time.
 * The user should be able to generate a report for a given time period (such as the last 3 months) and "share" this report (the intention is to e-mail the report to the doctor; but it might be easier to simply implement a "share" functionality and let the mobile OS figure out the target application, which can then be, e.g., E-Mail, WhatsApp, ...).
 * Offline mode:  The app should work in stand-alone mode, i.e., even when there is no network connection (even for days/weeks). 
-* Two-way-sync: When online connectivity resumes, the app should sync the latest data with the server and fetch any new data entered through different channels (e.g., the web browser based frontend) from the server.
-* A warning should be issued to the user if the last sync is older than X days.
+* Two-way-sync: When online connectivity resumes, the app should sync the latest data with the server and fetch any new data entered through different channels (e.g., the web browser based frontend) from the server.  A warning should be issued to the user if the last sync is older than a couple of days.
 * Reminder: A reminder/notification should be shown if the user has not entered their diary today yet.  Extra: make the time of the reminder configurable (some users enter in the morning, others enter in the evening).
 * User registration: users who downloaded the app from the app store without an existing account should be able to create an account from within the application.  No REST endpoint for this use case exists yet, so you'd have to specify the needs and tell us to add them to the API.
-* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).  REST endpoints must be updated accordingly.
+* Attach arbitrary files to the daily diary entries (e.g., pictures of swollen joints, taken from the phone's gallery or camera).
 * User guide: it would be great to have a *brief* end-user guide that covers each major feature such that end-users who use the app and are not technology keen have a kind of quick-start guide or introduction that takes away the fear of contact with the app.
 
 ## Tender / swollen joints
