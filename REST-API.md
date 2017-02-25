@@ -85,3 +85,18 @@ The server uses standard HTTP status codes to signal the result of the operation
 `4xx` error codes mean that you should not try to send the very same request again without changing, e.g., the login token (in case of `401`) or fixing the input (`403`).
 `5xx` error codes can usually be retried after a while.  If the error persists, it's a bug on the server.
 
+## Querying Paged Lists
+
+Lists of health records returned by the server are typically paged lists that do not return all results on the server but only a subset.  For, the endpoint accepts the following query parameters:
+- `count`: the number of results to return (page size)
+- `offset`: the number of the first result to fetch (starting with 0)
+
+For example, to query the 25th-34th (including) diary entries, you may GET the URI `/diary?count=10&offset=25`.
+
+The server responds with a JSON document that contains the result list *and* the total number of entries on the server:
+```
+{
+    totalCount: 27,
+    results: [ { <result one> }, { <result two> }, ... ],
+}
+```
