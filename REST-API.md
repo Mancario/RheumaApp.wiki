@@ -76,15 +76,12 @@ All communication with the server is in JSON (`Content-Type: application/json`).
 
 The server uses standard HTTP status codes to signal the result of the operation:
 
-- `200`: Everything is ok (The documents are returned (GET) or the action has been completed successfully (PUT, DELETE).
-- `401`: Access denied (this usually means 
-- `403`: Bad request
-- `404`: Not found
+- `200`: Everything is ok (The documents are returned (GET) or the action has been completed successfully (PUT, DELETE)).
+- `401`: Access denied (this usually means the auth token has expired or is invalid)
+- `403`: Bad request (for `PUT`, this usually means the request is not valid JSON or some required fields are missing or are in the wrong format (like date strings))
+- `404`: Not found - the API endpoint does not exist or the entry has been deleted or does not exist.
 - `5xx` (like 500): something went horribly wrong on the server.  You might want to try later.
 
-
-
-
-
-
+`4xx` error codes mean that you should not try to send the very same request again without changing, e.g., the login token (in case of `401`) or fixing the input (`403`).
+`5xx` error codes can usually be retried after a while.  If the error persists, it's a bug on the server.
 
