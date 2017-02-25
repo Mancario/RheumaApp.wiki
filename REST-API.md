@@ -64,3 +64,27 @@ By sending an authenticated POST request to `/login/token`, you may test validit
 If the token is still valid, the request is successful **and returns a new token** with a new expiry time:
 
 ![](http://i.imgur.com/Y1R06zM.png)
+
+# REST Language - Common Patterns
+
+All communication with the server is in JSON (`Content-Type: application/json`).  Our REST API is supposed to follow the "Level 2" maturity level of the [Richardson Maturity Model](https://martinfowler.com/articles/richardsonMaturityModel.html).  This means that for any given typeof resource (say a `DiaryEntry`), we usually have at least the following endpoints:
+
+- `GET /diary`: Returns a (paged) list of `DiaryEntry`.
+- `GET /diary/<id>`: Returns the unique `DiaryEntry` with the id `<id>`.  Often the id is simply a date string like `2017-02-23`.
+- `PUT /diary/<id>` with a body containing a complete `DiaryEntry`: Store the provided entry on the server.
+- `DELETE /diary/<id>`: Delete the entry with the `<id>` from the server.
+
+The server uses standard HTTP status codes to signal the result of the operation:
+
+- `200`: Everything is ok (The documents are returned (GET) or the action has been completed successfully (PUT, DELETE).
+- `401`: Access denied (this usually means 
+- `403`: Bad request
+- `404`: Not found
+- `5xx` (like 500): something went horribly wrong on the server.  You might want to try later.
+
+
+
+
+
+
+
