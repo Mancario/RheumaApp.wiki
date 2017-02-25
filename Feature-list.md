@@ -45,7 +45,7 @@ For rheumatism patients, up to 44 joints are of interest to the rheumatologist:
 - 13 joints per food (1 IP, 4 DIP, 4 PIP, 5 MTP)
 - 8 joints on the body (elbow, shoulder, knee, ankle)
 
-Here's an example from the desktop application (note: the distal phalangeal joints are missing in this graphic but should be included).
+Here's an example from the desktop application (note: the distal phalangeal joints (DIP) are missing in this graphic but should be included).
 
 ![](http://i.imgur.com/CnARJlB.png)
 ![](http://i.imgur.com/pQbue9E.png)
